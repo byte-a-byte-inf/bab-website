@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --brand: #ffce09;
+  --ink: #3b3b3b;
+}
+
+body {
+  @apply bg-[#F8F8F5] text-zinc-900 antialiased selection:bg-brand selection:text-zinc-950;
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .btn-secondary-pixel {
+    background-color: #242428;
+    color: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 2px 2px 0px 0px #000000;
+  }
+
+  .btn-secondary-pixel:hover {
+    background-color: #2f2f35;
+  }
+
+  .btn-secondary-pixel:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+  }
+}

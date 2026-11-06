@@ -43,6 +43,34 @@ Para conferir o detalhamento completo dos requisitos, papéis, módulos e roadma
 
 ---
 
+## 🚀 Como Executar o Projeto Localmente
+
+### Pré-requisitos
+- **Node.js**: v20+
+- **npm**: v10+
+
+### Instalação e Execução
+```bash
+# 1. Instalar dependências
+npm install
+
+# 2. Iniciar o servidor de desenvolvimento
+npm run dev
+```
+
+Acesse no seu navegador:
+* **Portal / Landing Page**: [http://localhost:3000](http://localhost:3000)
+* **Design System Interativo**: [http://localhost:3000/design-system](http://localhost:3000/design-system)
+
+### Scripts Disponíveis
+* `npm run dev`: Inicia o servidor Next.js em modo desenvolvimento.
+* `npm run build`: Cria o build de produção otimizado.
+* `npm run start`: Inicia o servidor de produção após o build.
+* `npm run typecheck`: Executa a checagem estática de tipos com o compilador TypeScript.
+* `npm run lint`: Executa a verificação do ESLint.
+
+---
+
 ## 🏛️ Realização
 
 * **Projeto Byte-a-Byte** — [Instituto de Informática (INF) / UFRGS](https://www.inf.ufrgs.br)

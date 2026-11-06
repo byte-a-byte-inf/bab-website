@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: byteabyte-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-byteabyte}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-byteabyte123}
+      POSTGRES_DB: ${POSTGRES_DB:-byteabyte_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-byteabyte} -d ${POSTGRES_DB:-byteabyte_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: byteabyte-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${POSTGRES_USER:-byteabyte}:${POSTGRES_PASSWORD:-byteabyte123}@db:5432/${POSTGRES_DB:-byteabyte_db}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-byte-a-byte-super-secret-jwt-key-2026}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    command: >
+      sh -c "if [ -f prisma/schema.prisma ]; then npx prisma generate && npx prisma db push && npm run db:seed; fi && npm run dev"
+
+volumes:
+  postgres_data:
